@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142238">
+  <meta name="description" content="Interview practice, finance lessons, and everyday industry knowledge for students preparing for accounting, banking, fintech, and information systems careers in Vancouver.">
+  <title>DeskReady — Finance career practice</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #142238;
+      --muted: #657185;
+      --paper: #f4f6f8;
+      --white: #fff;
+      --rule: #dce2e8;
+      --blue: #315ee8;
+      --blue-dark: #2146c5;
+      --blue-pale: #edf2ff;
+      --lime: #d7fa52;
+      --coral: #fa7659;
+      --green: #1d765a;
+      font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-size: 16px; line-height: 1.5; }
+    button, textarea { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .shell { min-height: 100vh; }
+    .rail {
+      position: fixed; inset: 0 auto 0 0; z-index: 5; display: flex; flex-direction: column;
+      width: 236px; padding: 27px 18px 18px; background: var(--ink); color: #fff;
+    }
+    .brand { display: flex; align-items: center; gap: 11px; padding: 0 9px 30px; }
+    .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 9px; background: var(--lime); color: var(--ink); font-size: 15px; font-weight: 900; letter-spacing: -.08em; }
+    .brand-name { font-size: 19px; font-weight: 780; letter-spacing: -.055em; }
+    .brand-name span { color: var(--lime); }
+    .rail-label { padding: 0 11px; color: #8f9aab; font-size: 11px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase; }
+    .nav-list { display: grid; gap: 6px; margin: 11px 0 0; }
+    .nav-link { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 9px 11px; border: 1px solid transparent; border-radius: 8px; color: #c8cfda; font-size: 14px; font-weight: 600; transition: background .16s, color .16s; }
+    .nav-link:hover { background: #202f47; color: #fff; }
+    .nav-link[aria-current="location"] { background: #26364e; color: #fff; }
+    .nav-glyph { display: grid; place-items: center; width: 21px; height: 21px; border: 1px solid #657185; border-radius: 6px; color: #dce4ef; font-size: 11px; font-weight: 750; }
+    .rail-spacer { flex: 1; }
+    .local-card { padding: 15px 14px; border: 1px solid #34435a; border-radius: 10px; background: #192940; }
+    .local-card .eyebrow { color: var(--lime); }
+    .local-card p { margin: 8px 0 0; color: #d5dce6; font-size: 13px; line-height: 1.45; }
+    .rail-foot { padding: 19px 10px 0; color: #8f9aab; font-size: 12px; }
+    .main { min-height: 100vh; margin-left: 236px; }
+    .topbar { display: flex; align-items: center; justify-content: space-between; min-height: 64px; padding: 0 clamp(22px, 4.2vw, 62px); border-bottom: 1px solid var(--rule); background: rgba(255,255,255,.84); }
+    .crumb { color: #6a7688; font-size: 12px; font-weight: 720; letter-spacing: .09em; text-transform: uppercase; }
+    .today-date { color: #526075; font-size: 13px; font-weight: 580; }
+    .content { width: min(1220px, 100%); padding: 37px clamp(22px, 4.2vw, 62px) 58px; margin: 0 auto; }
+    .page-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+    .page-heading h1 { margin: 0; font-size: clamp(30px, 3.6vw, 41px); line-height: 1.08; letter-spacing: -.055em; }
+    .page-heading p { max-width: 550px; margin: 9px 0 0; color: var(--muted); font-size: 16px; }
+    .edition { display: inline-flex; align-items: center; gap: 8px; flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--rule); border-radius: 7px; background: #fff; color: #556276; font-size: 12px; font-weight: 680; }
+    .edition-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+    .path-row { display: flex; align-items: center; gap: 13px; margin: 0 0 22px; padding: 13px 15px; border: 1px solid var(--rule); border-radius: 10px; background: #fff; }
+    .path-label { flex: 0 0 auto; color: #6d7889; font-size: 12px; font-weight: 750; letter-spacing: .065em; text-transform: uppercase; }
+    .path-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .path-tab { min-height: 36px; padding: 7px 12px; border: 1px solid transparent; border-radius: 7px; background: transparent; color: #576477; font-size: 13px; font-weight: 660; transition: .15s ease; }
+    .path-tab:hover { background: #f1f3f6; color: var(--ink); }
+    .path-tab[aria-selected="true"] { border-color: #c8d4ff; background: var(--blue-pale); color: var(--blue-dark); }
+    .dashboard { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(270px, .83fr); align-items: start; gap: 19px; }
+    .column { display: grid; gap: 19px; min-width: 0; }
+    .panel { border: 1px solid var(--rule); border-radius: 11px; background: var(--white); }
+    .interview-panel { position: relative; overflow: hidden; padding: 23px 24px 22px; border-color: var(--ink); background: var(--ink); color: #fff; }
+    .interview-panel::after { position: absolute; top: 0; right: 0; width: 6px; height: 100%; background: var(--lime); content: ""; }
+    .panel-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .eyebrow { color: #738096; font-size: 11px; font-weight: 800; letter-spacing: .105em; text-transform: uppercase; }
+    .interview-panel .eyebrow { color: #c1cbd9; }
+    .question-count { padding: 5px 9px; border: 1px solid #40516a; border-radius: 99px; color: #dce4ef; font-size: 12px; font-weight: 650; }
+    .question-tag { display: inline-block; margin-top: 22px; padding: 5px 8px; border-radius: 4px; background: #263850; color: #d5dfed; font-size: 11px; font-weight: 730; letter-spacing: .06em; text-transform: uppercase; }
+    .question-title { max-width: 730px; margin: 12px 0 11px; font-size: clamp(22px, 2.6vw, 30px); line-height: 1.22; letter-spacing: -.04em; }
+    .question-context { max-width: 670px; margin: 0; color: #bac5d3; font-size: 15px; line-height: 1.55; }
+    .interview-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 22px; }
+    .button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 42px; padding: 10px 15px; border: 1px solid transparent; border-radius: 7px; font-size: 14px; font-weight: 720; transition: transform .15s ease, background .15s ease, border-color .15s ease; }
+    .button:active { transform: translateY(1px); }
+    .button:focus-visible, .path-tab:focus-visible, .nav-link:focus-visible, .lesson-open:focus-visible, .quiet-button:focus-visible { outline: 3px solid #7b9aff; outline-offset: 2px; }
+    .button-primary { background: var(--lime); color: var(--ink); }
+    .button-primary:hover { background: #e2ff75; }
+    .button-ghost { border-color: #506078; background: transparent; color: #f5f7fb; }
+    .button-ghost:hover { background: #263850; }
+    .button-blue { background: var(--blue); color: #fff; }
+    .button-blue:hover { background: var(--blue-dark); }
+    .practice-box { display: none; margin-top: 19px; padding-top: 18px; border-top: 1px solid #3d4c62; }
+    .practice-box[data-open="true"] { display: block; }
+    .practice-box label { display: block; margin-bottom: 8px; color: #e2e8f0; font-size: 13px; font-weight: 670; }
+    .practice-box textarea { display: block; width: 100%; min-height: 126px; resize: vertical; padding: 12px; border: 1px solid #617087; border-radius: 7px; background: #0f1b2d; color: #fff; line-height: 1.5; }
+    .practice-box textarea::placeholder { color: #98a6b8; }
+    .practice-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 9px; }
+    .practice-hint, .character-count { color: #aeb9c8; font-size: 12px; }
+    .answer-structure { display: none; margin-top: 16px; padding: 14px 15px; border: 1px solid #46566c; border-radius: 8px; background: #1c2d45; }
+    .answer-structure[data-open="true"] { display: block; }
+    .answer-structure h3 { margin: 0 0 7px; color: var(--lime); font-size: 13px; }
+    .answer-structure p { margin: 0; color: #edf1f6; font-size: 14px; line-height: 1.58; }
+    .answer-structure ul { margin: 8px 0 0; padding-left: 19px; color: #dce4ef; font-size: 14px; }
+    .answer-structure li + li { margin-top: 4px; }
+    .next-question { margin-top: 16px; padding: 0; border: 0; background: transparent; color: #dce4ef; font-size: 13px; font-weight: 680; }
+    .next-question:hover { color: var(--lime); }
+    .daily-panel { overflow: hidden; }
+    .daily-head { display: flex; align-items: center; justify-content: space-between; padding: 17px 18px 0; }
+    .daily-mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 7px; background: #eaf0ff; color: var(--blue); font-family: Georgia, serif; font-size: 16px; font-weight: 700; }
+    .daily-body { padding: 14px 18px 19px; }
+    .daily-title { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: 23px; font-weight: 600; line-height: 1.2; letter-spacing: -.025em; }
+    .daily-copy { margin: 10px 0 14px; color: #566276; font-size: 14px; line-height: 1.58; }
+    .daily-takeaway { padding: 10px 12px; border-left: 3px solid var(--blue); background: #f3f6ff; color: #33435e; font-size: 13px; line-height: 1.5; }
+    .daily-takeaway strong { color: var(--ink); }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 14px; margin: 2px 0 12px; }
+    .section-heading h2 { margin: 0; font-size: 19px; letter-spacing: -.03em; }
+    .section-heading p { margin: 4px 0 0; color: var(--muted); font-size: 13px; }
+    .lesson-list { display: grid; gap: 9px; }
+    .lesson-card { display: grid; grid-template-columns: 43px minmax(0,1fr) auto; align-items: center; gap: 13px; padding: 13px 14px; border: 1px solid var(--rule); border-radius: 9px; background: #fff; transition: border-color .15s, transform .15s; }
+    .lesson-card:hover { transform: translateY(-1px); border-color: #aebdf4; }
+    .lesson-no { display: grid; place-items: center; width: 41px; height: 41px; border: 1px solid #d7e0ff; border-radius: 8px; background: #f1f4ff; color: var(--blue); font-size: 12px; font-weight: 800; }
+    .lesson-title { margin: 0; font-size: 14px; font-weight: 740; letter-spacing: -.01em; line-height: 1.3; }
+    .lesson-meta { margin: 5px 0 0; color: #6e7a8d; font-size: 12px; }
+    .lesson-open { min-width: 62px; padding: 8px 10px; border: 1px solid var(--rule); border-radius: 6px; background: #fff; color: #33425a; font-size: 12px; font-weight: 710; }
+    .lesson-open:hover { border-color: #9baded; background: #f6f8ff; color: var(--blue-dark); }
+    .quick-note { padding: 17px 18px; }
+    .quick-note h2 { margin: 0; font-size: 16px; letter-spacing: -.02em; }
+    .quick-note p { margin: 8px 0 0; color: #59667a; font-size: 14px; line-height: 1.55; }
+    .term { display: inline-block; margin-top: 12px; padding: 5px 8px; border-radius: 5px; background: #f0f2f5; color: #46546a; font-size: 11px; font-weight: 720; letter-spacing: .03em; }
+    .tip-card { padding: 17px 18px; background: #eef7f3; }
+    .tip-card h2 { margin: 0; color: #164c3b; font-size: 14px; }
+    .tip-card p { margin: 7px 0 0; color: #395e51; font-size: 13px; line-height: 1.53; }
+    .site-footer { display: flex; justify-content: space-between; gap: 20px; margin-top: 35px; padding-top: 16px; border-top: 1px solid var(--rule); color: #778296; font-size: 12px; }
+    dialog { width: min(590px, calc(100% - 28px)); max-height: min(84vh, 760px); padding: 0; border: 1px solid #cfd7e2; border-radius: 13px; background: #fff; color: var(--ink); box-shadow: 0 20px 70px rgba(15, 27, 45, .3); }
+    dialog::backdrop { background: rgba(13, 24, 41, .56); backdrop-filter: blur(2px); }
+    .dialog-head { display: flex; align-items: start; justify-content: space-between; gap: 18px; padding: 20px 22px 0; }
+    .dialog-kicker { color: var(--blue); font-size: 11px; font-weight: 790; letter-spacing: .1em; text-transform: uppercase; }
+    .dialog-title { margin: 7px 0 0; font-family: Georgia, "Times New Roman", serif; font-size: 27px; font-weight: 600; line-height: 1.18; letter-spacing: -.03em; }
+    .dialog-close { flex: 0 0 auto; width: 34px; height: 34px; border: 1px solid var(--rule); border-radius: 7px; background: #fff; color: #536177; font-size: 20px; line-height: 1; }
+    .dialog-content { padding: 14px 22px 22px; }
+    .lesson-intro { margin: 0 0 14px; color: #4f5d72; font-size: 15px; line-height: 1.6; }
+    .lesson-points { margin: 0; padding-left: 20px; color: #25344c; font-size: 14px; line-height: 1.65; }
+    .lesson-points li + li { margin-top: 8px; }
+    .check-block { margin-top: 19px; padding: 15px; border: 1px solid var(--rule); border-radius: 9px; background: #f7f8fa; }
+    .check-block h3 { margin: 0 0 5px; font-size: 14px; }
+    .check-question { margin: 0 0 11px; color: #536076; font-size: 13px; }
+    .quiz-options { display: grid; gap: 7px; }
+    .quiz-option { width: 100%; padding: 10px 12px; border: 1px solid #d7dee8; border-radius: 7px; background: #fff; color: #27364d; text-align: left; font-size: 13px; line-height: 1.4; }
+    .quiz-option:hover { border-color: #97aaf0; }
+    .quiz-option[data-result="correct"] { border-color: #67aa8f; background: #eef8f3; }
+    .quiz-option[data-result="incorrect"] { border-color: #e29380; background: #fff3ef; }
+    .quiz-feedback { min-height: 23px; margin: 9px 0 0; color: #526176; font-size: 13px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    @media (max-width: 1050px) {
+      .rail { width: 205px; }
+      .main { margin-left: 205px; }
+      .dashboard { grid-template-columns: minmax(0, 1.4fr) minmax(245px, .8fr); gap: 13px; }
+      .column { gap: 13px; }
+      .content { padding-right: 26px; padding-left: 26px; }
+      .topbar { padding-right: 26px; padding-left: 26px; }
+      .interview-panel { padding-right: 20px; padding-left: 20px; }
+    }
+    @media (max-width: 780px) {
+      .rail { position: relative; inset: auto; width: 100%; min-height: unset; padding: 13px 18px 10px; }
+      .brand { padding: 0 3px 11px; }
+      .rail-label, .local-card, .rail-spacer, .rail-foot { display: none; }
+      .nav-list { display: flex; gap: 5px; margin: 0; overflow-x: auto; padding-bottom: 2px; }
+      .nav-link { flex: 0 0 auto; min-height: 37px; gap: 7px; padding: 7px 9px; font-size: 13px; }
+      .nav-glyph { width: 19px; height: 19px; }
+      .main { margin-left: 0; }
+      .topbar { min-height: 49px; }
+      .content { padding-top: 28px; }
+      .dashboard { grid-template-columns: 1fr; }
+      .column-side { grid-template-columns: repeat(2, minmax(0,1fr)); align-items: stretch; }
+      .page-heading { align-items: start; }
+      .edition { margin-top: 3px; }
+    }
+    @media (max-width: 520px) {
+      .topbar { padding-right: 18px; padding-left: 18px; }
+      .content { padding: 24px 16px 38px; }
+      .page-heading { display: block; margin-bottom: 19px; }
+      .page-heading h1 { font-size: 32px; }
+      .page-heading p { font-size: 15px; }
+      .edition { margin-top: 13px; }
+      .path-row { display: block; padding: 12px; }
+      .path-label { display: block; margin: 0 0 8px; }
+      .path-tabs { display: grid; grid-template-columns: 1fr; }
+      .path-tab { text-align: left; }
+      .interview-panel { padding: 19px 17px; }
+      .question-title { font-size: 24px; }
+      .interview-actions { display: grid; grid-template-columns: 1fr; }
+      .interview-actions .button { width: 100%; }
+      .column-side { grid-template-columns: 1fr; }
+      .lesson-card { grid-template-columns: 39px minmax(0,1fr) auto; gap: 10px; padding: 11px; }
+      .lesson-no { width: 37px; height: 37px; }
+      .site-footer { display: block; }
+      .site-footer span { display: block; }
+      .site-footer span + span { margin-top: 7px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
+    }
+  </style>
+  <link rel="stylesheet" href="./interview.css">
+</head>
+<body>
+  <div class="shell">
+    <aside class="rail" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="DeskReady home">
+        <span class="brand-mark" aria-hidden="true">D.</span>
+        <span class="brand-name">desk<span>ready</span></span>
+      </a>
+      <div class="rail-label">Your workspace</div>
+      <nav class="nav-list">
+        <a class="nav-link" href="#practice" aria-current="location"><span class="nav-glyph" aria-hidden="true">01</span>Interview practice</a>
+        <a class="nav-link" href="#lessons"><span class="nav-glyph" aria-hidden="true">02</span>Short lessons</a>
+        <a class="nav-link" href="#field-note"><span class="nav-glyph" aria-hidden="true">03</span>Daily knowledge</a>
+      </nav>
+      <div class="rail-spacer"></div>
+      <div class="local-card">
+        <div class="eyebrow">Built for the next step</div>
+        <p>Practical prep for students finding their way into finance and technology careers.</p>
+      </div>
+      <div class="rail-foot">A student-built learning project · Vancouver</div>
+    </aside>
+
+    <main class="main" id="top">
+      <div class="topbar">
+        <div class="crumb">Career practice <span aria-hidden="true">/</span> Vancouver</div>
+        <time class="today-date" id="todayDate"></time>
+      </div>
+
+      <div class="content">
+        <header class="page-heading">
+          <div>
+            <h1>Your practice desk</h1>
+            <p>Get sharper at the skills behind accounting, banking, fintech, and information systems roles.</p>
+          </div>
+          <div class="edition"><span class="edition-dot" aria-hidden="true"></span>Made for students</div>
+        </header>
+
+        <section class="path-row" aria-labelledby="path-label">
+          <div class="path-label" id="path-label">Choose your path</div>
+          <div class="path-tabs" role="tablist" aria-label="Career learning paths">
+            <button class="path-tab" id="tab-accounting" role="tab" aria-selected="true" aria-controls="practice">Big Four</button>
+            <button class="path-tab" id="tab-banking" role="tab" aria-selected="false" aria-controls="practice">Investment banking</button>
+            <button class="path-tab" id="tab-fintech" role="tab" aria-selected="false" aria-controls="practice">Tech, fintech &amp; systems</button>
+          </div>
+        </section>
+
+        <div class="dashboard">
+          <div class="column">
+            <section class="panel interview-panel" id="practice" aria-label="Career interview practice">
+              <div id="interviewApp"></div>
+            </section>
+
+            <section id="lessons" aria-labelledby="lessonsHeading">
+              <div class="section-heading">
+                <div>
+                  <h2 id="lessonsHeading">Short lessons</h2>
+                  <p id="lessonSubheading">Build the fundamentals one useful idea at a time.</p>
+                </div>
+              </div>
+              <div class="lesson-list" id="lessonList"></div>
+            </section>
+          </div>
+
+          <aside class="column column-side" aria-label="Daily learning notes">
+            <section class="panel daily-panel" id="field-note" aria-labelledby="dailyTitle">
+              <div class="daily-head">
+                <div class="eyebrow">Field note <span aria-hidden="true">·</span> Everyday knowledge</div>
+                <div class="daily-mark" aria-hidden="true">N</div>
+              </div>
+              <div class="daily-body">
+                <h2 class="daily-title" id="dailyTitle">Profit and cash are not the same thing.</h2>
+                <p class="daily-copy" id="dailyCopy">Under accrual accounting, a company can record revenue when it earns it, before the customer pays. That timing difference appears in accounts receivable and helps explain why net income differs from operating cash flow.</p>
+                <div class="daily-takeaway" id="dailyTakeaway"><strong>Keep in mind:</strong> when someone says a company is profitable, ask what happened to its cash too.</div>
+              </div>
+            </section>
+
+            <section class="panel quick-note" aria-labelledby="quickNoteTitle">
+              <div class="eyebrow">On the job</div>
+              <h2 id="quickNoteTitle">Make the answer easy to follow.</h2>
+              <p>Lead with your conclusion, explain the reasoning, then tie it back to the role. Clear structure helps interviewers follow how you think.</p>
+              <span class="term" id="pathPill">ACCOUNTING · AUDIT · ADVISORY</span>
+            </section>
+
+            <section class="panel tip-card" aria-labelledby="tipTitle">
+              <h2 id="tipTitle">A note on interview prep</h2>
+              <p>Use these examples to practise your reasoning. Interview formats vary by team, role, and employer.</p>
+            </section>
+          </aside>
+        </div>
+
+        <footer class="site-footer">
+          <span>DeskReady is an independent student learning project.</span>
+          <span>Not affiliated with any employer. Examples are for learning and practice.</span>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="lessonDialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head">
+      <div>
+        <div class="dialog-kicker" id="dialogKicker">Short lesson</div>
+        <h2 class="dialog-title" id="dialogTitle">Lesson title</h2>
+      </div>
+      <button class="dialog-close" id="closeDialog" type="button" aria-label="Close lesson">×</button>
+    </div>
+    <div class="dialog-content" id="dialogContent"></div>
+  </dialog>
+
+  <script>
+    const paths = {
+      accounting: {
+        label: "Big Four",
+        role: "Accounting · Core concepts",
+        pill: "ACCOUNTING · AUDIT · ADVISORY",
+        questionSubheading: "Build the fundamentals one useful idea at a time.",
+        daily: {
+          title: "Profit and cash are not the same thing.",
+          copy: "Under accrual accounting, a company can record revenue when it earns it, before the customer pays. That timing difference appears in accounts receivable and helps explain why net income differs from operating cash flow.",
+          takeaway: "when someone says a company is profitable, ask what happened to its cash too."
+        },
+        lessons: [
+          {
+            id: "statements",
+            title: "Read the three statements as one story",
+            meta: "Accounting foundations · 6 min",
+            intro: "The statements answer different questions, but the numbers connect. Follow the flow and you can explain where a result came from.",
+            points: ["The income statement measures performance over a period and ends at net income.", "The cash flow statement reconciles net income to cash from operations, then includes investing and financing activity.", "The balance sheet is a snapshot. Ending cash and retained earnings reflect flows from the period."],
+            check: { question: "A customer has been invoiced but has not paid. What usually rises first?", options: ["Cash", "Accounts receivable", "Accounts payable"], correct: 1, explanation: "Accounts receivable records the amount owed. Cash rises when the customer pays." }
+          },
+          {
+            id: "working-capital",
+            title: "Working capital without the jargon",
+            meta: "Accounting foundations · 5 min",
+            intro: "Working capital helps explain the short-term resources a business needs to operate and how timing affects its cash.",
+            points: ["A common measure is current assets minus current liabilities.", "Receivables and inventory can use cash while a business waits to collect or sell.", "Read the components and business context; one ratio rarely explains the whole story."],
+            check: { question: "If receivables grow faster than sales, what is a useful next question?", options: ["Are customers taking longer to pay?", "Did the company issue more shares?", "Did depreciation fall?"], correct: 0, explanation: "A change in collection timing could help explain receivables growing faster than sales. Check the details before drawing a conclusion." }
+          },
+          {
+            id: "audit-evidence",
+            title: "What makes audit evidence useful?",
+            meta: "Audit & assurance · 7 min",
+            intro: "Audit work is about getting enough appropriate evidence to support a conclusion about a specific assertion or risk.",
+            points: ["Connect the procedure to the risk or assertion being addressed.", "Consider relevance and reliability of the evidence, not just its quantity.", "Keep a clear record of what you tested, what you found, and how you resolved exceptions."],
+            check: { question: "You need evidence that recorded inventory exists. Which procedure most directly addresses that?", options: ["Inspect selected inventory items", "Compare this year's training budget", "Ask whether the warehouse is busy"], correct: 0, explanation: "Inspecting selected inventory items directly addresses existence for those items. The full audit approach depends on risk and scope." }
+          }
+        ]
+      },
+      banking: {
+        label: "Investment banking",
+        role: "Investment banking · Valuation",
+        pill: "VALUATION · MODELLING · DEALS",
+        questionSubheading: "Learn the ideas behind valuation and deal work.",
+        daily: {
+          title: "Enterprise value and equity value answer different questions.",
+          copy: "Equity value describes the value attributable to shareholders. Enterprise value looks at the operating business across its capital providers; a simplified bridge adjusts equity value for debt and cash.",
+          takeaway: "match the numerator to the denominator: EV with operating measures like EBITDA, equity value with net income."
+        },
+        lessons: [
+          {
+            id: "dcf",
+            title: "A DCF in six steps",
+            meta: "Valuation · 8 min",
+            intro: "A discounted cash flow estimates the value of a business from the cash it may generate in the future, expressed in today's dollars.",
+            points: ["Forecast unlevered free cash flow for an explicit period.", "Estimate a terminal value using a method consistent with the business and assumptions.", "Discount both pieces at WACC, add the present values, then bridge enterprise value to equity value."],
+            check: { question: "If projected cash flows stay the same and WACC rises, what happens to their present value?", options: ["It falls", "It rises", "It does not change"], correct: 0, explanation: "A higher discount rate reduces the present value of a given future cash flow." }
+          },
+          {
+            id: "multiples",
+            title: "Choosing a useful valuation multiple",
+            meta: "Valuation · 6 min",
+            intro: "Multiples help compare businesses, but only when the value measure, earnings measure, and peer set make sense together.",
+            points: ["Use EV-based multiples with pre-interest operating measures such as EBITDA.", "Use equity value multiples, such as P/E, with measures belonging to shareholders.", "Check growth, margins, accounting, capital intensity, and business mix before comparing peers."],
+            check: { question: "Which pairing is generally consistent?", options: ["Enterprise value / EBITDA", "Enterprise value / dividends per share", "Equity value / revenue before interest"], correct: 0, explanation: "EV/EBITDA pairs a value for all capital providers with an operating measure before financing costs." }
+          },
+          {
+            id: "deal-bridge",
+            title: "From enterprise value to equity value",
+            meta: "Deal concepts · 5 min",
+            intro: "A valuation bridge explains how value for the operating business translates into value for common equity, subject to transaction-specific adjustments.",
+            points: ["Start with enterprise value.", "Subtract debt and other claims; add cash and any relevant non-operating assets.", "Check definitions and the transaction context, including working capital and diluted shares where relevant."],
+            check: { question: "In a simplified bridge, what is usually added back when moving from EV to equity value?", options: ["Cash", "Debt", "Interest expense"], correct: 0, explanation: "Cash is generally added and debt subtracted in the simplified EV-to-equity bridge." }
+          }
+        ]
+      },
+      fintech: {
+        label: "Fintech & information systems",
+        role: "Fintech · Product & systems",
+        pill: "DATA · SYSTEMS · FINANCIAL PRODUCTS",
+        questionSubheading: "Practise connecting technology, data, and business outcomes.",
+        daily: {
+          title: "A payment moves through several checkpoints.",
+          copy: "A digital payment can pass through initiation, authorization, capture, and settlement. A drop in overall success may begin at just one of those stages, so the step-by-step funnel matters.",
+          takeaway: "separate the failure stage and error type before proposing a product fix."
+        },
+        lessons: [
+          {
+            id: "sql-joins",
+            title: "SQL joins for product questions",
+            meta: "Data skills · 7 min",
+            intro: "A join combines related rows so you can answer questions across tables—for example, matching payments to customers or support cases.",
+            points: ["Identify the grain and key of each table before joining.", "Use an inner join when you only need matching rows; a left join keeps every row from the left side.", "Check row counts and duplicates after the join so relationships do not inflate totals."],
+            check: { question: "You need every payment, including ones without a matching customer row. Which join keeps all payments?", options: ["LEFT JOIN payments to customers", "INNER JOIN customers to payments", "CROSS JOIN payments to customers"], correct: 0, explanation: "With payments on the left, a LEFT JOIN retains every payment and fills unmatched customer columns with nulls." }
+          },
+          {
+            id: "payment-flow",
+            title: "Follow a card payment through the system",
+            meta: "Fintech basics · 6 min",
+            intro: "A payment experience depends on multiple systems working together, and each step can have different outcomes and operational owners.",
+            points: ["Initiation captures the customer's instruction and relevant payment details.", "Authorization requests approval; capture and settlement handle later movement of funds.", "Use stage-specific events and error codes to understand where a customer journey breaks."],
+            check: { question: "A payment was declined during authorization. What is the most useful first slice of the data?", options: ["Authorization response codes", "The page's font size", "The customer's later refund status"], correct: 0, explanation: "The authorization response helps identify the immediate outcome and may point toward a more specific cause." }
+          },
+          {
+            id: "erp-controls",
+            title: "Where controls fit in an ERP workflow",
+            meta: "Information systems · 6 min",
+            intro: "Enterprise systems help organizations process work consistently. Good workflow design also makes permissions, approvals, and evidence visible.",
+            points: ["Map who creates, approves, and records each transaction.", "Consider role-based access and separation of duties for sensitive steps.", "Design exception handling and audit trails alongside the happy path."],
+            check: { question: "Why separate payment preparation from approval when practical?", options: ["To add a review control", "To make data harder to find", "To remove the audit trail"], correct: 0, explanation: "Separating duties can add a review control and reduce reliance on one person for a sensitive transaction." }
+          }
+        ]
+      }
+    };
+
+    const pathKeys = Object.keys(paths);
+    let activePath = "accounting";
+    let activeLesson = null;
+    const dateNode = document.getElementById("todayDate");
+    dateNode.textContent = new Intl.DateTimeFormat("en-CA", { weekday: "long", month: "long", day: "numeric", year: "numeric" }).format(new Date());
+    dateNode.dateTime = new Date().toISOString().slice(0, 10);
+    const escapeHtml = (value) => String(value).replace(/[&<>"']/g, (char) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char]);
+    function renderPath() {
+      const path = paths[activePath];
+      document.querySelectorAll(".path-tab").forEach((tab) => {
+        const selected = tab.id === `tab-${activePath}`;
+        tab.setAttribute("aria-selected", String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      document.getElementById("dailyTitle").textContent = path.daily.title;
+      document.getElementById("dailyCopy").textContent = path.daily.copy;
+      document.getElementById("dailyTakeaway").innerHTML = `<strong>Keep in mind:</strong> ${escapeHtml(path.daily.takeaway)}`;
+      document.getElementById("pathPill").textContent = path.pill;
+      document.getElementById("lessonSubheading").textContent = path.questionSubheading;
+      document.getElementById("lessonList").innerHTML = path.lessons.map((lesson, index) => `
+        <article class="lesson-card">
+          <div class="lesson-no" aria-hidden="true">${String(index + 1).padStart(2, "0")}</div>
+          <div><h3 class="lesson-title">${escapeHtml(lesson.title)}</h3><p class="lesson-meta">${escapeHtml(lesson.meta)}</p></div>
+          <button class="lesson-open" data-lesson="${escapeHtml(lesson.id)}" type="button" aria-label="Open lesson: ${escapeHtml(lesson.title)}">Learn <span aria-hidden="true">→</span></button>
+        </article>`).join("");
+    }
+    function selectPath(key) {
+      if (!Object.hasOwn(paths, key)) return false;
+      activePath = key;
+      renderPath();
+      window.DeskReadyInterview?.render();
+      return true;
+    }
+    document.querySelectorAll(".path-tab").forEach((tab) => {
+      tab.addEventListener("click", () => selectPath(tab.id.replace("tab-", "")));
+      tab.addEventListener("keydown", (event) => {
+        if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+        event.preventDefault();
+        const index = pathKeys.indexOf(activePath);
+        const next = event.key === "Home" ? 0 : event.key === "End" ? pathKeys.length - 1 : (index + (event.key === "ArrowRight" ? 1 : pathKeys.length - 1)) % pathKeys.length;
+        selectPath(pathKeys[next]);
+        document.getElementById(`tab-${activePath}`).focus();
+      });
+    });
+    const dialog = document.getElementById("lessonDialog");
+    function openLesson(lessonId) {
+      const lesson = paths[activePath].lessons.find((item) => item.id === lessonId);
+      if (!lesson) return false;
+      activeLesson = lesson;
+      document.getElementById("dialogKicker").textContent = paths[activePath].label + " · " + lesson.meta.split(" · ")[0];
+      document.getElementById("dialogTitle").textContent = lesson.title;
+      const points = lesson.points.map((point) => `<li>${escapeHtml(point)}</li>`).join("");
+      const options = lesson.check.options.map((option, index) => `<button class="quiz-option" type="button" data-option="${index}">${escapeHtml(option)}</button>`).join("");
+      document.getElementById("dialogContent").innerHTML = `
+        <p class="lesson-intro">${escapeHtml(lesson.intro)}</p>
+        <ul class="lesson-points">${points}</ul>
+        <div class="check-block"><h3>Quick check</h3><p class="check-question">${escapeHtml(lesson.check.question)}</p>
+          <div class="quiz-options">${options}</div><p class="quiz-feedback" id="quizFeedback" aria-live="polite"></p>
+        </div>`;
+      dialog.showModal();
+      return true;
+    }
+    document.getElementById("lessonList").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-lesson]");
+      if (button) openLesson(button.dataset.lesson);
+    });
+    document.getElementById("dialogContent").addEventListener("click", (event) => {
+      const button = event.target.closest("[data-option]");
+      if (!button || !activeLesson) return;
+      const chosen = Number(button.dataset.option);
+      const correct = chosen === activeLesson.check.correct;
+      document.querySelectorAll(".quiz-option").forEach((option) => {
+        option.disabled = true;
+        if (Number(option.dataset.option) === activeLesson.check.correct) option.dataset.result = "correct";
+      });
+      if (!correct) button.dataset.result = "incorrect";
+      const feedback = document.getElementById("quizFeedback");
+      feedback.textContent = correct ? activeLesson.check.explanation : `Not quite. ${activeLesson.check.explanation}`;
+    });
+    document.getElementById("closeDialog").addEventListener("click", () => dialog.close());
+    dialog.addEventListener("click", (event) => {
+      if (event.target === dialog) dialog.close();
+    });
+    document.querySelectorAll(".nav-link").forEach((link) => link.addEventListener("click", () => {
+      document.querySelectorAll(".nav-link").forEach((item) => item.removeAttribute("aria-current"));
+      link.setAttribute("aria-current", "location");
+    }));
+    renderPath();
+  </script>
+  <script src="./questions.js"></script>
+  <script src="./review.js"></script>
+  <script src="./interview.js"></script>
+</body>
+</html>
